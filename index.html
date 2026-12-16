@@ -127,6 +127,10 @@
             background: linear-gradient(135deg, #2e0f2e 0%, #4e1b3a 40%, #3a1b4e 100%);
         }
 
+        .bg-freetool {
+            background: linear-gradient(135deg, #1a1a0a 0%, #2e2a10 40%, #1a1a0f 100%);
+        }
+
         .card-content {
             position: absolute;
             bottom: 16px;
@@ -511,6 +515,26 @@
             </div>
         </div>
 
+        <!-- Бесплатно (аккордеон) -->
+        <div class="accordion reveal" id="freeAccordion">
+            <div class="accordion-header">
+                <div class="accordion-title">Бесплатно</div>
+                <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"/>
+                </svg>
+            </div>
+            <div class="accordion-body">
+                <section class="card" id="bpmLabCard">
+                    <div class="card-bg bg-freetool"></div>
+                    <div class="card-content">
+                        <h3>Калькулятор</h3>
+                        <p>Посчитай реверб, дилей, питч и BPM</p>
+                        <button class="card-btn">Открыть</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+
         <!-- VIG Labs -->
         <section class="labs-section reveal">
             <div class="labs-header">
@@ -594,6 +618,7 @@
         bindCard('abletonCard', 'course.html?id=ableton-live');
         bindCard('masteringCard', 'course.html?id=mastering');
         bindCard('citypopCard', 'course.html?id=city-pop-drum-kit');
+        bindCard('bpmLabCard', 'free.html');
 
         document.getElementById('allChannelsLink').onclick = () => {
             window.open(LINKS.allChannels, '_blank');

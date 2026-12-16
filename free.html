@@ -72,6 +72,7 @@
             background: rgba(0,0,0,0.8); backdrop-filter: blur(20px);
             display: flex; align-items: center;
             padding: 0 16px; z-index: 100; border-bottom: 1px solid var(--border);
+            overflow: hidden;
         }
         .back-btn {
             width: 40px; height: 40px;
@@ -82,6 +83,7 @@
             cursor: pointer;
             flex-shrink: 0;
             transition: transform 0.2s ease;
+            z-index: 10;
         }
         .back-btn:active { transform: scale(0.9); }
         .back-btn svg {
@@ -92,19 +94,44 @@
             stroke-linejoin: round;
             fill: none;
         }
+
         .logo-wrapper {
             flex: 1;
             display: flex;
             justify-content: center;
             align-items: center;
+            position: relative;
+            height: 100%;
+            overflow: hidden;
         }
         .logo {
             font-size: 1rem;
             font-weight: 700;
             color: #fff;
             letter-spacing: 0.5px;
+            white-space: nowrap;
+            position: relative;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        .logo span { color: var(--accent); }
+        .logo .full-text {
+            display: inline;
+            transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .logo .short-text {
+            display: inline;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .logo .short-text span { color: var(--accent); }
+        .logo .full-text span { color: var(--accent); }
+
+        .app-header.course-mode .logo { transform: translateX(40px); }
+        .app-header.course-mode .logo .full-text { opacity: 0; transform: translateX(20px); }
+        .app-header.course-mode .logo .short-text { opacity: 1; transform: translate(-50%, -50%); }
 
         /* Content */
         .content {
@@ -140,7 +167,7 @@
             color: var(--text-secondary);
         }
 
-        /* Секции */
+        /* Секции инструмента */
         .vig-section {
             background: var(--bg-card);
             backdrop-filter: blur(20px);
@@ -165,7 +192,6 @@
             padding-bottom: 8px;
         }
 
-        /* Inputs */
         .vig-field { margin-bottom: 10px; }
         .vig-field label {
             display: block;
@@ -187,7 +213,6 @@
         }
         .vig-input:focus, .vig-select:focus { border-color: var(--accent); }
 
-        /* Results */
         .vig-result-box {
             background: rgba(255,204,0,0.05);
             border: 1px solid rgba(255,204,0,0.12);
@@ -215,13 +240,11 @@
             display: block;
         }
 
-        /* Table */
         .vig-table-wrap { overflow-x: auto; }
         .vig-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
         .vig-table td { padding: 8px 4px; border-bottom: 1px solid #222; }
         .vig-table td:last-child { text-align: right; color: var(--accent); font-weight: 600; }
 
-        /* Row */
         .vig-row { display: flex; gap: 10px; }
         .vig-row > * { flex: 1; }
         .vig-result-mini {
@@ -240,11 +263,7 @@
             margin-top: 2px;
         }
 
-        /* BPM Tap */
-        .tap-display {
-            text-align: center;
-            margin-bottom: 12px;
-        }
+        .tap-display { text-align: center; margin-bottom: 12px; }
         #tapBpmVal {
             font-size: 3.2rem;
             font-weight: 900;
@@ -280,7 +299,6 @@
         }
         .vig-btn-sec:hover { border-color: var(--accent); color: var(--accent); }
 
-        /* Play row for BPM listening */
         .tap-play-row {
             display: flex;
             gap: 10px;
@@ -290,11 +308,7 @@
         .tap-play-row .vig-input { flex: 1; }
         .tap-play-row .vig-btn { flex-shrink: 0; }
 
-        .metro-dot-wrap {
-            display: flex;
-            justify-content: center;
-            margin: 12px 0 4px;
-        }
+        .metro-dot-wrap { display: flex; justify-content: center; margin: 12px 0 4px; }
         .metro-dot {
             width: 14px; height: 14px;
             border-radius: 50%;
@@ -307,10 +321,7 @@
             transform: scale(1.2);
         }
 
-        .reveal {
-            animation: fadeInUp 0.6s ease forwards;
-            opacity: 0;
-        }
+        .reveal { animation: fadeInUp 0.6s ease forwards; opacity: 0; }
         @keyframes fadeInUp {
             from { opacity: 0; transform: translateY(30px); }
             to { opacity: 1; transform: translateY(0); }
@@ -320,7 +331,7 @@
 <body>
     <div class="sparks" id="sparks"></div>
 
-    <header class="app-header">
+    <header class="app-header" id="appHeader">
         <button class="back-btn" id="backBtn" aria-label="Назад">
             <svg viewBox="0 0 24 24">
                 <path d="M19 12H5"></path>
@@ -328,7 +339,10 @@
             </svg>
         </button>
         <div class="logo-wrapper">
-            <div class="logo">VOICE INSIDE <span>GALAXY</span></div>
+            <div class="logo">
+                <span class="full-text">VOICE INSIDE <span>GALAXY</span></span>
+                <span class="short-text">VIG<span>+</span></span>
+            </div>
         </div>
     </header>
 
@@ -424,7 +438,6 @@
             </div>
             <p class="vig-hint" id="tapInfo">Нажми в ритм</p>
 
-            <!-- Play BPM -->
             <div class="tap-play-row">
                 <input type="number" id="playBpm" value="120" min="20" max="300" step="1" class="vig-input" placeholder="BPM">
                 <button class="vig-btn" id="playBtn" onclick="togglePlay()">▶︎ PLAY</button>
@@ -440,6 +453,16 @@
             Telegram.WebApp.ready();
             Telegram.WebApp.expand();
         }
+
+        const header = document.getElementById('appHeader');
+        const backBtn = document.getElementById('backBtn');
+
+        setTimeout(() => { header.classList.add('course-mode'); }, 200);
+
+        backBtn.addEventListener('click', () => {
+            header.classList.remove('course-mode');
+            setTimeout(() => { window.location.href = 'index.html'; }, 400);
+        });
 
         /* ===== Искры ===== */
         (function initSparks() {
@@ -466,10 +489,6 @@
                 container.appendChild(s);
             }
         })();
-
-        document.getElementById('backBtn').onclick = () => {
-            window.location.href = 'index.html';
-        };
 
         /* ===== Delay ===== */
         function calcDelay() {
@@ -547,7 +566,7 @@
             document.getElementById("playBpm").value = v;
         }
 
-        /* ===== Play BPM (Metronome) ===== */
+        /* ===== Play BPM ===== */
         let playTimer = null;
         let playBeat = 0;
         let audioCtx = null;

@@ -27,7 +27,6 @@
             padding-bottom: 60px;
         }
 
-        /* ===== Слой искр ===== */
         .sparks {
             position: fixed; inset: 0;
             z-index: 0;
@@ -66,7 +65,6 @@
             .spark { animation: none; opacity: 0.25; }
         }
 
-        /* Header */
         .app-header {
             position: fixed; top: 0; left: 0; right: 0; height: 60px;
             background: rgba(0,0,0,0.8); backdrop-filter: blur(20px);
@@ -96,14 +94,12 @@
             stroke-linejoin: round;
         }
 
-        /* Content */
         .content {
             padding: 80px 16px 40px;
             position: relative;
             z-index: 1;
         }
 
-        /* ===== Карточка ===== */
         .card {
             border-radius: var(--radius);
             overflow: hidden;
@@ -146,12 +142,20 @@
             background: linear-gradient(135deg, #2e0f2e 0%, #4e1b3a 40%, #3a1b4e 100%);
         }
 
+        .bg-hiphop {
+            background: linear-gradient(135deg, #101a2e 0%, #1c2f4e 40%, #1a2236 100%);
+        }
+
         .bg-freetool {
             background: linear-gradient(135deg, #1a1a0a 0%, #2e2a10 40%, #1a1a0f 100%);
         }
 
         .bg-checklists {
             background: linear-gradient(135deg, #0a1a14 0%, #16302a 40%, #0f1f1a 100%);
+        }
+
+        .bg-chordlab {
+            background: linear-gradient(135deg, #141a2e 0%, #1e2a4a 40%, #0f1a2e 100%);
         }
 
         .card-content {
@@ -189,7 +193,6 @@
         }
         .card-btn:active { transform: scale(0.95); }
 
-        /* ===== VIG+ премиум-блок ===== */
         .vig-premium {
             position: relative;
             border-radius: var(--radius);
@@ -293,7 +296,6 @@
             fill: none;
         }
 
-        /* ===== Аккордеон-разделы ===== */
         .accordion {
             margin-bottom: 16px;
         }
@@ -343,7 +345,6 @@
             padding-bottom: 4px;
         }
 
-        /* Карточки внутри аккордеона — плавное появление */
         .accordion-body .card {
             height: 180px;
             margin-bottom: 12px;
@@ -358,8 +359,10 @@
         .accordion.open .accordion-body .card:nth-child(2) {
             transition-delay: 0.08s;
         }
+        .accordion.open .accordion-body .card:nth-child(3) {
+            transition-delay: 0.16s;
+        }
 
-        /* ===== VIG Labs — Liquid Glass Icon ===== */
         .labs-section {
             margin-top: 32px;
             padding: 0 4px;
@@ -493,7 +496,6 @@
     </header>
 
     <main class="content" id="homePage">
-        <!-- VIG+ премиум-блок -->
         <section class="vig-premium reveal" id="vigCard">
             <div class="vig-top">
                 <span class="vig-badge">Подписка</span>
@@ -507,7 +509,6 @@
             </button>
         </section>
 
-        <!-- VIG Курсы -->
         <div class="accordion reveal" id="coursesAccordion">
             <div class="accordion-header">
                 <div class="accordion-title">VIG Курсы</div>
@@ -535,7 +536,6 @@
             </div>
         </div>
 
-        <!-- Sample Packs -->
         <div class="accordion reveal" id="samplesAccordion">
             <div class="accordion-header">
                 <div class="accordion-title">Sample Packs</div>
@@ -552,10 +552,17 @@
                         <button class="card-btn">Узнать больше</button>
                     </div>
                 </section>
+                <section class="card" id="hiphopCard">
+                    <div class="card-bg bg-hiphop"></div>
+                    <div class="card-content">
+                        <h3>Hip-Hop Drum Kit</h3>
+                        <p>Библиотека ударных в стиле Hip-Hop</p>
+                        <button class="card-btn">Узнать больше</button>
+                    </div>
+                </section>
             </div>
         </div>
 
-        <!-- Бесплатно -->
         <div class="accordion reveal" id="freeAccordion">
             <div class="accordion-header">
                 <div class="accordion-title">Бесплатно</div>
@@ -580,10 +587,17 @@
                         <button class="card-btn">Открыть</button>
                     </div>
                 </section>
+                <section class="card" id="chordLabCard">
+                    <div class="card-bg bg-chordlab"></div>
+                    <div class="card-content">
+                        <h3>Идеи и аккорды</h3>
+                        <p>Аккорды по тональности и генератор идей для трека</p>
+                        <button class="card-btn">Открыть</button>
+                    </div>
+                </section>
             </div>
         </div>
 
-        <!-- VIG Labs -->
         <section class="labs-section reveal">
             <div class="labs-header">
                 <span class="labs-title">VIG Labs</span>
@@ -666,8 +680,10 @@
         bindCard('abletonCard', 'course.html?id=ableton-live');
         bindCard('masteringCard', 'course.html?id=mastering');
         bindCard('citypopCard', 'course.html?id=city-pop-drum-kit');
+        bindCard('hiphopCard', 'course.html?id=hip-hop-drum-kit');
         bindCard('bpmLabCard', 'free.html');
         bindCard('checklistsCard', 'checklists.html');
+        bindCard('chordLabCard', 'chordlab.html');
 
         document.getElementById('allChannelsLink').onclick = () => {
             window.open(LINKS.allChannels, '_blank');
